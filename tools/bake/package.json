@@ -1,0 +1,7 @@
+{
+  "name": "trackracer-bake",
+  "private": true,
+  "type": "module",
+  "scripts": { "bake": "node bake.mjs" },
+  "dependencies": { "playwright": "1.63.0", "three": "0.170.0" }
+}

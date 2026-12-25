@@ -39,11 +39,24 @@ Golden Bay (sunset coast), Neon Harbor (night city) and Red Mesa (canyon).
 | `gfx.js` | shared shading and post-processing |
 | `carmesh.js` | car model |
 | `sound.js` | sound |
-| `a/` | textures, skies and prop models |
+| `a/` | textures, skies, prop models and baked lighting |
+| `tools/bake/` | path tracer that makes the baked lighting |
 
 ## Baked lighting
 
-The path-traced lighting is stored in `a/bake_bay.bin`, `a/bake_harbor.bin` and `a/bake_mesa.bin`. These files are **not in the repository yet**. The game still runs without them, with flat ambient light instead of the traced light.
+The global illumination is path traced ahead of time and stored in `a/bake_<track>.bin`. If a file is missing, that track falls back to flat ambient light.
+
+Bake again after changing a track, the scenery or the light settings in `world.js`. You need Node 22.12 or newer and a C++ compiler:
+
+```
+cd tools/bake
+npm install
+npx playwright install chromium
+npm run bake                   # all tracks, several minutes
+npm run bake -- bay --quick    # one track (bay, harbor or mesa), rough quality
+```
+
+`bake.mjs` lets the game build each scene in a headless browser, `trace.cpp` lights it, and the result is filtered and packed. The compiler flags are for GCC or Clang, so on Windows run it in WSL.
 
 ## Assets
 
